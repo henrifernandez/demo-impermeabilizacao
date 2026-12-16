@@ -1,0 +1,12 @@
+{
+  "slug": "exemplo-piscina",
+  "nome": "Maré Mansa Piscinas",
+  "nomeCurto": "Maré Mansa",
+  "comArtigo": "a Maré Mansa",
+  "cidade": "Santo André",
+  "foco": "piscinas",
+  "nota": "4,8",
+  "avaliacoes": "31",
+  "desde": "2017",
+  "extra": { "modelo": true }
+}

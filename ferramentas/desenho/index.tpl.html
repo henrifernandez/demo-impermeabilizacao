@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F3F4F1">
+  <title>Impermeabilização | Site de demonstração</title>
+  <meta name="claude:search" content="Site de demonstração para uma empresa de impermeabilização e piscinas. Mostra um corte técnico com as camadas de uma laje ou de uma piscina, serviços, sinais de infiltração, como o trabalho é feito e contato pelo WhatsApp. Fundo claro de concreto, tinta preta e amarelo de obra, com títulos condensados grandes.">
+  <meta name="description" content="Modelo de site para empresas de impermeabilização e piscinas." data-c-attr="content:meta.descricao">
+  <meta property="og:title" content="Impermeabilização | Site de demonstração">
+  <meta property="og:description" content="Modelo de site para empresas de impermeabilização e piscinas.">
+  <link rel="preload" href="fontes/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="conteudo.js"></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo" data-c="cabecalho.pular">Pular para o conteúdo</a>
+
+  <div class="faixa-demo" role="note">
+    <strong data-so="modelo" data-c="avisos.demoModelo"></strong>
+    <span data-so="modelo" data-c="avisos.detalheModelo"></span>
+    <strong data-so="lead" data-c="avisos.demo"></strong>
+    <span data-so="lead" data-c="avisos.detalhe"></span>
+    <span class="aviso-ilustrativa" data-c="avisos.ilustrativa"></span>
+  </div>
+
+  <header class="topo">
+    <a class="marca" href="#inicio" data-c-attr="aria-label:cabecalho.inicio"><span class="marca-sinal" aria-hidden="true"></span><span data-c="nomeCurto"></span></a>
+    <nav data-c-attr="aria-label:cabecalho.menu">
+      <ul>
+        <li><a class="link-corre" href="#servicos" data-c="menu.servicos"></a></li>
+        <li><a class="link-corre" href="#como" data-c="menu.como"></a></li>
+        <li><a class="link-corre" href="#contato" data-c="menu.contato"></a></li>
+      </ul>
+    </nav>
+    <a class="botao botao-contorno botao-pequeno" data-whats="visita" href="#contato" data-c="cabecalho.botao"></a>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- Abertura: título gigante e a assinatura, o corte técnico numa prancha -->
+    <section class="abertura" id="inicio" aria-labelledby="titulo-abertura">
+      <h1 id="titulo-abertura" class="abertura-titulo" data-c="abertura.titulo"></h1>
+
+      <div class="abertura-grade">
+        <div class="abertura-texto">
+          <p class="abertura-frase" data-c="abertura.frase"></p>
+          <div class="acoes">
+            <a class="botao botao-marca" data-whats="visita" href="#contato" data-c="abertura.botao"></a>
+            <a class="link-corre link-forte" href="#sinais" data-c="abertura.link"></a>
+          </div>
+        </div>
+
+        <figure class="prancha">
+          <div class="prancha-desenho">
+{{SVG_LAJE}}
+
+{{SVG_PISC}}
+          </div>
+
+          <figcaption class="legenda">
+            <h2 class="legenda-titulo" data-c="corte.legendaTitulo"></h2>
+            <p class="legenda-dica" data-c="corte.dica"></p>
+            <ol class="camadas">
+              <li><button type="button" data-n="1" aria-pressed="false"><span class="num">1</span><span class="nome" data-c="corte.camadas.0.nome"></span><span class="texto" data-c="corte.camadas.0.texto"></span></button></li>
+              <li><button type="button" data-n="2" aria-pressed="false"><span class="num">2</span><span class="nome" data-c="corte.camadas.1.nome"></span><span class="texto" data-c="corte.camadas.1.texto"></span></button></li>
+              <li><button type="button" data-n="3" aria-pressed="false"><span class="num">3</span><span class="nome" data-c="corte.camadas.2.nome"></span><span class="texto" data-c="corte.camadas.2.texto"></span></button></li>
+              <li><button type="button" data-n="4" aria-pressed="false"><span class="num">4</span><span class="nome" data-c="corte.camadas.3.nome"></span><span class="texto" data-c="corte.camadas.3.texto"></span></button></li>
+              <li><button type="button" data-n="5" aria-pressed="false"><span class="num">5</span><span class="nome" data-c="corte.camadas.4.nome"></span><span class="texto" data-c="corte.camadas.4.texto"></span></button></li>
+              <li><button type="button" data-n="6" aria-pressed="false"><span class="num">6</span><span class="nome" data-c="corte.camadas.5.nome"></span><span class="texto" data-c="corte.camadas.5.texto"></span></button></li>
+            </ol>
+            <dl class="carimbo">
+              <div><dt>Empresa</dt><dd data-c="corte.carimbo.empresa"></dd></div>
+              <div><dt>Desenho</dt><dd data-c="corte.carimbo.titulo"></dd></div>
+              <div><dt>Escala</dt><dd data-c="corte.carimbo.escala"></dd></div>
+              <div><dt>Folha</dt><dd data-c="corte.carimbo.folha"></dd></div>
+            </dl>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 01 Prova -->
+    <section class="secao prova" aria-labelledby="titulo-prova">
+      <div class="secao-cabeca">
+        <span class="contador" data-c="prova.numero"></span>
+        <h2 id="titulo-prova" data-c="prova.titulo"></h2>
+      </div>
+      <ul class="prova-lista">
+        <li data-se="nota"><strong data-c="prova.itens.0.valor"></strong><span data-verificar="prova.itens.0"><span data-c="prova.itens.0.legenda"></span><span class="visto" data-se="vistoEm"> (<span data-c="prova.legendaVisto"></span>)</span></span></li>
+        <li data-se="desde"><strong data-c="prova.itens.1.valor"></strong><span data-verificar="prova.itens.1" data-c="prova.itens.1.legenda"></span></li>
+        <li><strong data-c="prova.itens.2.valor"></strong><span data-verificar="prova.itens.2" data-c="prova.itens.2.legenda"></span></li>
+        <li><strong data-c="prova.itens.3.valor"></strong><span data-verificar="prova.itens.3" data-c="prova.itens.3.legenda"></span></li>
+      </ul>
+    </section>
+
+    <!-- Foto larga opcional (midia.fotos.obra). Sem o arquivo, a figura sai -->
+    <figure class="foto foto-obra" data-foto="obra" data-tamanho="2100x900" hidden></figure>
+
+    <!-- 02 Serviços -->
+    <section class="secao servicos" id="servicos" aria-labelledby="titulo-servicos">
+      <div class="secao-cabeca">
+        <span class="contador" data-c="servicos.numero"></span>
+        <h2 id="titulo-servicos" data-c="servicos.titulo"></h2>
+      </div>
+      <table class="tabela">
+        <thead>
+          <tr><th scope="col" data-c="servicos.colunas.0"></th><th scope="col" data-c="servicos.colunas.1"></th><th scope="col" data-c="servicos.colunas.2"></th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><span data-verificar="servicos.itens.0" data-c="servicos.itens.0.onde"></span></th><td data-c="servicos.itens.0.como"></td><td class="sistema" data-c="servicos.itens.0.sistema"></td></tr>
+          <tr><th scope="row"><span data-verificar="servicos.itens.1" data-c="servicos.itens.1.onde"></span></th><td data-c="servicos.itens.1.como"></td><td class="sistema" data-c="servicos.itens.1.sistema"></td></tr>
+          <tr><th scope="row"><span data-verificar="servicos.itens.2" data-c="servicos.itens.2.onde"></span></th><td data-c="servicos.itens.2.como"></td><td class="sistema" data-c="servicos.itens.2.sistema"></td></tr>
+          <tr><th scope="row"><span data-verificar="servicos.itens.3" data-c="servicos.itens.3.onde"></span></th><td data-c="servicos.itens.3.como"></td><td class="sistema" data-c="servicos.itens.3.sistema"></td></tr>
+          <tr><th scope="row"><span data-verificar="servicos.itens.4" data-c="servicos.itens.4.onde"></span></th><td data-c="servicos.itens.4.como"></td><td class="sistema" data-c="servicos.itens.4.sistema"></td></tr>
+        </tbody>
+      </table>
+      <p class="nota" data-c="servicos.nota"></p>
+    </section>
+
+    <!-- 03 Sinais (faixa escura) -->
+    <section class="secao sinais faixa-escura" id="sinais" aria-labelledby="titulo-sinais">
+      <div class="secao-cabeca">
+        <span class="contador" data-c="sinais.numero"></span>
+        <h2 id="titulo-sinais" data-c="sinais.titulo"></h2>
+      </div>
+      <p class="intro" data-c="sinais.intro"></p>
+      <ul class="sinais-lista">
+        <li><h3 data-c="sinais.itens.0.0"></h3><p data-c="sinais.itens.0.1"></p></li>
+        <li><h3 data-c="sinais.itens.1.0"></h3><p data-c="sinais.itens.1.1"></p></li>
+        <li><h3 data-c="sinais.itens.2.0"></h3><p data-c="sinais.itens.2.1"></p></li>
+        <li><h3 data-c="sinais.itens.3.0"></h3><p data-c="sinais.itens.3.1"></p></li>
+        <li><h3 data-c="sinais.itens.4.0"></h3><p data-c="sinais.itens.4.1"></p></li>
+        <li><h3 data-c="sinais.itens.5.0"></h3><p data-c="sinais.itens.5.1"></p></li>
+      </ul>
+    </section>
+
+    <!-- 04 Como trabalhamos -->
+    <section class="secao como" id="como" aria-labelledby="titulo-como">
+      <div class="secao-cabeca">
+        <span class="contador" data-c="como.numero"></span>
+        <h2 id="titulo-como" data-c="como.titulo"></h2>
+      </div>
+      <ol class="passos">
+        <li><span class="passo-num" aria-hidden="true">1</span><h3 data-verificar="como.passos.0" data-c="como.passos.0.titulo"></h3><p data-c="como.passos.0.texto"></p></li>
+        <li><span class="passo-num" aria-hidden="true">2</span><h3 data-verificar="como.passos.1" data-c="como.passos.1.titulo"></h3><p data-c="como.passos.1.texto"></p></li>
+        <li><span class="passo-num" aria-hidden="true">3</span><h3 data-verificar="como.passos.2" data-c="como.passos.2.titulo"></h3><p data-c="como.passos.2.texto"></p></li>
+        <li><span class="passo-num" aria-hidden="true">4</span><h3 data-verificar="como.passos.3" data-c="como.passos.3.titulo"></h3><p data-c="como.passos.3.texto"></p></li>
+      </ol>
+    </section>
+
+    <!-- Bloco amarelo: aparece uma vez só -->
+    <section class="bloco-marca" aria-labelledby="titulo-foto">
+      <div class="bloco-marca-texto">
+        <h2 id="titulo-foto" data-c="foto.titulo"></h2>
+        <p data-c="foto.texto"></p>
+      </div>
+      <a class="botao botao-tinta" data-whats="foto" href="#contato" data-c="foto.botao"></a>
+    </section>
+
+    <!-- 05 Onde atende -->
+    <section class="secao onde" id="contato" aria-labelledby="titulo-onde">
+      <div class="secao-cabeca">
+        <span class="contador" data-c="onde.numero"></span>
+        <h2 id="titulo-onde" data-c="onde.titulo"></h2>
+      </div>
+      <dl class="dados">
+        <div><dt data-c="onde.regiaoRotulo"></dt><dd><span data-verificar="onde.regiaoVerificado" data-c="onde.regiao"></span></dd></div>
+        <div><dt data-c="onde.horarioRotulo"></dt><dd><span data-verificar="onde.horarioVerificado" data-c="onde.horario"></span></dd></div>
+        <div data-se="telefone"><dt data-c="onde.telefoneRotulo"></dt><dd><a class="link-corre" data-link="telefone" data-c="telefone"></a></dd></div>
+        <div data-se="endereco"><dt data-c="onde.enderecoRotulo"></dt><dd><span data-c="endereco"></span><br><a class="link-corre link-forte" data-link="mapa" target="_blank" rel="noopener" data-c="onde.mapa"></a></dd></div>
+      </dl>
+      <a class="botao botao-marca" data-whats="visita" href="#contato" data-so="lead" data-se="whatsapp" data-c="onde.botao"></a>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p class="rodape-marca"><span class="marca-sinal" aria-hidden="true"></span><span data-c="nome"></span></p>
+    <p data-c="avisos.rodapeDemo"></p>
+    <p data-c="avisos.rodapeIndex"></p>
+    <a class="link-corre" href="#inicio" data-c="rodape.voltar"></a>
+  </footer>
+
+  <script src="js/aplicar-conteudo.js"></script>
+  <script src="js/direcao.js"></script>
+</body>
+</html>
