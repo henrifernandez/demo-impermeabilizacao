@@ -127,6 +127,24 @@
       }
     },
 
+    /* ---------- A história em 3D ----------
+     * passos: 9 paradas da cena, nesta ordem. camada: usa o nome e o texto de corte.camadas.
+     */
+    historia: {
+      titulo: "Da goteira ao teto seco.",
+      intro: "Role a página e veja o que é feito em cada etapa.",
+      abreAlt: "Laje de um prédio cortada ao meio, em 3D: chove, a água atravessa o concreto e pinga num balde no quarto de baixo. Arraste para girar.",
+      sinaisAlt: "O mesmo quarto em 3D, com os sinais de infiltração marcados nas paredes e no teto.",
+      camadaRotulo: "Camada {n} de 6",
+      passos: [
+        { rotulo: "Hoje", nome: "A água acha a fissura", texto: "Ela para em cima da laje, desce pelo concreto e pinga no quarto. O balde resolve por uma noite." },
+        { camada: 0 }, { camada: 1 }, { camada: 2 }, { camada: 3 },
+        { rotulo: "Teste", nome: "72 horas com água parada", texto: "Antes de cobrir a manta, a laje fica cheia. Se não vazar, a obra segue.", verificado: false },
+        { camada: 4 }, { camada: 5 },
+        { rotulo: "Depois", nome: "Pode chover", texto: "A água corre para o ralo e o quarto fica seco. Agora sim vale a pena pintar o teto." }
+      ]
+    },
+
     /* ---------- 01 Prova ---------- */
     prova: {
       numero: "01",
@@ -237,6 +255,16 @@
           ],
           cota: "Nível",
           carimbo: { titulo: "Corte B, piscina de alvenaria" }
+        },
+        historia: {
+          titulo: "Do concreto à água parada.",
+          abreAlt: "Piscina de alvenaria cortada ao meio, em 3D, com as camadas da parede e do fundo à mostra. Arraste para girar.",
+          passos: [
+            { rotulo: "Por dentro", nome: "Onde ninguém vê", texto: "A piscina que vaza quase sempre falha numa camada que fica atrás da pastilha." },
+            { camada: 0 }, { camada: 1 }, { camada: 2 }, { camada: 3 }, { camada: 4 }, { camada: 5 },
+            { rotulo: "Teste", nome: "72 horas cheia", texto: "Antes de entregar, o nível é marcado na borda. Se não baixar, está pronta.", verificado: false },
+            { rotulo: "Depois", nome: "É só mergulhar", texto: "Sem completar a água toda semana e sem terra molhada em volta." }
+          ]
         },
         prova: {
           itens: [

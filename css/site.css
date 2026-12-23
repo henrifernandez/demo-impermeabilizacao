@@ -428,3 +428,63 @@ html[data-momento="camadas-sobem"] .corte.solto[data-ativa="5"] .camada[data-n="
   .corte .gota { display: none; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* ================= cena em 3D (só com .tem3d no <html>) ================= */
+.palco-abre, .historia, .sinais-3d { display: none; }
+.tem3d .palco-abre, .tem3d .historia, .tem3d .sinais-3d { display: block; }
+.tem3d .prancha { display: none; }
+.tem3d:not(.sem-sinais-3d) .sinais-lista { display: none; }
+
+.palco3d { position: relative; overflow: hidden; }
+.palco3d__tela { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.palco3d--pronto > canvas { animation: palco-chega .8s ease both; }
+@keyframes palco-chega { from { opacity: 0; } }
+
+/* abertura */
+.palco-abre { height: clamp(20rem, 58svh, 34rem); margin-inline: calc(-1 * var(--borda)); cursor: grab; }
+.palco-abre:active { cursor: grabbing; }
+@media (min-width: 981px) {
+  .tem3d .abertura { position: relative; max-width: none; min-height: calc(100svh - 7.5rem); padding-inline: max(var(--borda), calc((100% - var(--largura)) / 2 + var(--borda))); padding-bottom: 2rem; }
+  .tem3d .abertura-titulo { font-size: clamp(3.75rem, min(7.6vw, 13svh), 9rem); max-width: 9ch; pointer-events: none; position: relative; z-index: 2; }
+  .tem3d .abertura-grade { display: block; margin-top: 2rem; }
+  .tem3d .abertura-texto { position: relative; z-index: 2; max-width: 24rem; }
+  .palco-abre { position: absolute; inset: 0 0 0 34%; height: auto; margin: 0; }
+}
+
+/* história: a cena presa sobre papel quadriculado e os cartões passando */
+.historia { border-top: 2px solid var(--tinta); }
+.historia-cabeca { max-width: var(--largura); margin: 0 auto; padding: var(--respiro) var(--borda) clamp(2rem, 4vw, 3rem); }
+.historia-cabeca h2 { font-family: var(--titulo); font-weight: 800; font-size: clamp(3rem, 8vw, 7.25rem); line-height: .88; max-width: 11ch; text-wrap: balance; }
+.historia-cabeca p { margin-top: 1.1rem; font-size: 1.125rem; color: var(--tinta-2); }
+.historia-trilha { position: relative; border-block: 2px solid var(--tinta); }
+.historia-preso { position: sticky; top: 0; height: 100svh; }
+.palco-corte {
+  height: 100%;
+  background: linear-gradient(var(--grade) 1px, transparent 1px) -1px -1px / 26px 26px, linear-gradient(90deg, var(--grade) 1px, transparent 1px) -1px -1px / 26px 26px, var(--papel);
+}
+.historia-passos { position: relative; z-index: 2; margin-top: -100svh; pointer-events: none; }
+.passo3d { min-height: 105svh; display: flex; align-items: flex-end; padding: 0 var(--borda) 1.5rem; }
+.passo3d:last-child { min-height: 100svh; }
+.passo3d-cartao { width: min(100%, 26rem); background: var(--fundo); border: 2px solid var(--tinta); padding: 1rem 1.15rem 1.15rem; pointer-events: auto; }
+.passo3d-rotulo { display: inline-block; font-size: .8125rem; font-weight: 700; padding: .2rem .5rem; background: var(--tinta); color: var(--fundo); }
+.passo3d h3 { font-family: var(--titulo); font-weight: 800; font-size: clamp(1.9rem, 3vw, 2.6rem); line-height: .98; margin: .6rem 0 .4rem; }
+.passo3d p { line-height: 1.45; color: var(--tinta-2); }
+@media (min-width: 981px) {
+  .passo3d { align-items: center; justify-content: flex-end; padding: 0 max(var(--borda), calc((100% - var(--largura)) / 2 + var(--borda))); }
+  .passo3d-cartao { width: 25rem; padding: 1.5rem 1.6rem 1.7rem; }
+}
+
+/* sinais: o quarto no escuro */
+.sinais-3d .palco-sinais { height: clamp(19rem, 52svh, 36rem); margin-inline: calc(-1 * var(--borda)); cursor: grab; }
+.sinais-botoes { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; margin: 1rem calc(-1 * var(--borda)) 0; padding: .3rem var(--borda); }
+.sinais-botoes::-webkit-scrollbar { display: none; }
+.sinais-botoes button { flex: none; min-height: 3rem; padding: .5rem 1rem; border: 1.5px solid var(--escuro-2); background: transparent; color: var(--escuro-texto); font-weight: 600; cursor: pointer; text-align: left; transition: background-color .2s, color .2s; }
+.sinais-botoes button:hover { border-color: var(--escuro-texto); }
+.sinais-botoes button[aria-pressed="true"] { background: var(--marca); border-color: var(--marca); color: var(--sobre-marca); }
+.sinais-texto { margin-top: 1rem; min-height: 4.6em; font-size: 1.125rem; line-height: 1.5; color: var(--escuro-texto); max-width: 38ch; }
+@media (min-width: 981px) {
+  .tem3d .sinais-3d { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; }
+  .sinais-3d .palco-sinais { height: min(70svh, 40rem); margin-inline: 0; }
+  .sinais-botoes { flex-direction: column; margin: 0; padding: 0; overflow: visible; }
+  .sinais-botoes button { font-size: 1.0625rem; }
+}

@@ -13,6 +13,7 @@
   <link rel="preload" href="fontes/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css">
+  <script src="js/tem3d.js"></script>
   <script src="conteudo.js"></script>
 </head>
 <body>
@@ -52,6 +53,9 @@
             <a class="link-corre link-forte" href="#sinais" data-c="abertura.link"></a>
           </div>
         </div>
+
+        <!-- com 3D: a laje na chuva. Sem 3D: a prancha desenhada, logo abaixo -->
+        <div class="palco-abre" role="img" data-c-attr="aria-label:historia.abreAlt"></div>
 
         <figure class="prancha">
           <div class="prancha-desenho">
@@ -191,6 +195,18 @@
       </div>
     </section>
 
+    <!-- A história das camadas em 3D: a cena fica presa e os passos passam (js/palco.js) -->
+    <section class="historia" id="camadas" aria-labelledby="titulo-historia">
+      <div class="historia-cabeca">
+        <h2 id="titulo-historia" data-c="historia.titulo"></h2>
+        <p data-c="historia.intro"></p>
+      </div>
+      <div class="historia-trilha">
+        <div class="historia-preso"><div class="palco-corte" role="img" data-c-attr="aria-label:corte.desenhoAlt"></div></div>
+        <ol class="historia-passos"></ol>
+      </div>
+    </section>
+
     <!-- 01 Prova -->
     <section class="secao prova" aria-labelledby="titulo-prova">
       <div class="secao-cabeca">
@@ -236,6 +252,10 @@
         <h2 id="titulo-sinais" data-c="sinais.titulo"></h2>
       </div>
       <p class="intro" data-c="sinais.intro"></p>
+      <div class="sinais-3d">
+        <div class="palco-sinais" role="img" data-c-attr="aria-label:historia.sinaisAlt"></div>
+        <div class="sinais-lado"><div class="sinais-botoes" role="group" data-c-attr="aria-label:sinais.titulo"></div><p class="sinais-texto" aria-live="polite"></p></div>
+      </div>
       <ul class="sinais-lista">
         <li><h3 data-c="sinais.itens.0.0"></h3><p data-c="sinais.itens.0.1"></p></li>
         <li><h3 data-c="sinais.itens.1.0"></h3><p data-c="sinais.itens.1.1"></p></li>
@@ -294,5 +314,6 @@
 
   <script src="js/aplicar-conteudo.js"></script>
   <script src="js/direcao.js"></script>
+  <script src="js/palco.js"></script>
 </body>
 </html>
