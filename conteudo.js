@@ -135,6 +135,8 @@
       intro: "Role a página e veja o que é feito em cada etapa.",
       abreAlt: "Laje de um prédio cortada ao meio, em 3D: chove, a água atravessa o concreto e pinga num balde no quarto de baixo. Arraste para girar.",
       sinaisAlt: "O mesmo quarto em 3D, com os sinais de infiltração marcados nas paredes e no teto.",
+      sinaisPausar: "Pausar",
+      sinaisTocar: "Continuar",
       camadaRotulo: "Camada {n} de 6",
       passos: [
         { rotulo: "Hoje", nome: "A água acha a fissura", texto: "Ela para em cima da laje, desce pelo concreto e pinga no quarto. O balde resolve por uma noite." },

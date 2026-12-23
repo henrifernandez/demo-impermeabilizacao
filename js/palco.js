@@ -1,5 +1,5 @@
 /*
- * palco.js: monta os passos da história e os botões dos sinais e liga a cena 3D (3d/laje3d.js).
+ * palco.js: monta os passos da história e a sequência dos sinais e liga a cena 3D (3d/laje3d.js).
  * Se o modelo não baixar, recarrega com o corte desenhado.
  */
 (function () {
@@ -43,26 +43,50 @@
     return itens.length - 1;
   };
 
-  /* ---------- sinais ---------- */
-  var sinais = null;
+  /* ---------- sinais: passam sozinhos e recomeçam, como um vídeo ---------- */
+  var sinais = null, DURA = 5200;
   if (!pisc) {
     sinais = document.querySelector('.palco-sinais');
-    var caixa = document.querySelector('.sinais-botoes'), texto = document.querySelector('.sinais-texto'), escolhido = 0;
-    var botoes = C.sinais.itens.map(function (s, i) {
-      var b = cria('button', '', s[0]);
-      b.type = 'button';
-      b.addEventListener('click', function () { escolher(i); });
-      caixa.appendChild(b);
-      return b;
+    var legenda = document.querySelector('.sinais-legenda'), tempo = document.querySelector('.sinais-tempo');
+    var pausa = document.querySelector('.sinais-pausa'), atual = 0, andou = 0, antes = 0, aVista = false;
+    var parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fios = C.sinais.itens.map(function () {
+      var f = cria('span');
+      f.appendChild(cria('i'));
+      tempo.appendChild(f);
+      return f.firstChild;
     });
-    var escolher = function (i) {
-      escolhido = i;
-      texto.textContent = C.sinais.itens[i][1];
-      botoes.forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === i)); });
-      if (caixa.scrollWidth > caixa.clientWidth) caixa.scrollTo({ left: botoes[i].offsetLeft - 20, behavior: 'smooth' });
+    var mostrar = function (i) {
+      atual = i;
+      andou = 0;
+      legenda.children[0].textContent = C.sinais.itens[i][0];
+      legenda.children[1].textContent = C.sinais.itens[i][1];
+      legenda.classList.remove('entra');
+      void legenda.offsetWidth;   /* reinicia a entrada da legenda */
+      legenda.classList.add('entra');
+      fios.forEach(function (f, k) { f.style.transform = 'scaleX(' + (k < i ? 1 : 0) + ')'; });
     };
-    escolher(0);
-    sinais.escolhido = function () { return escolhido; };
+    var rotulo = function () { pausa.textContent = parado ? h.sinaisTocar : h.sinaisPausar; };
+    var passo = function (agora) {
+      if (!aVista) { antes = 0; return; }
+      /* o tempo só conta com a cena pronta e a seção na tela */
+      if (antes && !parado && window.cena3d) {
+        andou += Math.min(agora - antes, 100);
+        if (andou >= DURA) mostrar((atual + 1) % C.sinais.itens.length);
+        fios[atual].style.transform = 'scaleX(' + andou / DURA + ')';
+      }
+      antes = agora;
+      requestAnimationFrame(passo);
+    };
+    pausa.addEventListener('click', function () { parado = !parado; rotulo(); });
+    new IntersectionObserver(function (es) {
+      var v = es[es.length - 1].isIntersecting;
+      if (v && !aVista) requestAnimationFrame(passo);
+      aVista = v;
+    }, { threshold: .35 }).observe(sinais);
+    mostrar(0);
+    rotulo();
+    sinais.escolhido = function () { return atual; };
   } else {
     html.classList.add('sem-sinais-3d');
     document.querySelector('.sinais-3d').remove();

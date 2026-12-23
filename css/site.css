@@ -433,7 +433,8 @@ html[data-momento="camadas-sobem"] .corte.solto[data-ativa="5"] .camada[data-n="
 .palco-abre, .historia, .sinais-3d { display: none; }
 .tem3d .palco-abre, .tem3d .historia, .tem3d .sinais-3d { display: block; }
 .tem3d .prancha { display: none; }
-.tem3d:not(.sem-sinais-3d) .sinais-lista { display: none; }
+/* a lista continua na página para leitor de tela */
+.tem3d:not(.sem-sinais-3d) .sinais-lista { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 .palco3d { position: relative; overflow: hidden; }
 .palco3d__tela { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -474,17 +475,22 @@ html[data-momento="camadas-sobem"] .corte.solto[data-ativa="5"] .camada[data-n="
   .passo3d-cartao { width: 25rem; padding: 1.5rem 1.6rem 1.7rem; }
 }
 
-/* sinais: o quarto no escuro */
-.sinais-3d .palco-sinais { height: clamp(19rem, 52svh, 36rem); margin-inline: calc(-1 * var(--borda)); cursor: grab; }
-.sinais-botoes { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; margin: 1rem calc(-1 * var(--borda)) 0; padding: .3rem var(--borda); }
-.sinais-botoes::-webkit-scrollbar { display: none; }
-.sinais-botoes button { flex: none; min-height: 3rem; padding: .5rem 1rem; border: 1.5px solid var(--escuro-2); background: transparent; color: var(--escuro-texto); font-weight: 600; cursor: pointer; text-align: left; transition: background-color .2s, color .2s; }
-.sinais-botoes button:hover { border-color: var(--escuro-texto); }
-.sinais-botoes button[aria-pressed="true"] { background: var(--marca); border-color: var(--marca); color: var(--sobre-marca); }
-.sinais-texto { margin-top: 1rem; min-height: 4.6em; font-size: 1.125rem; line-height: 1.5; color: var(--escuro-texto); max-width: 38ch; }
-@media (min-width: 981px) {
-  .tem3d .sinais-3d { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; }
-  .sinais-3d .palco-sinais { height: min(70svh, 40rem); margin-inline: 0; }
-  .sinais-botoes { flex-direction: column; margin: 0; padding: 0; overflow: visible; }
-  .sinais-botoes button { font-size: 1.0625rem; }
+/* sinais: o quarto no escuro, passando como vídeo com legenda */
+.tem3d .sinais { position: relative; }
+.sinais-3d { position: relative; margin-inline: calc(-1 * var(--borda)); }
+.sinais-3d .palco-sinais { height: clamp(24rem, 66svh, 44rem); }
+.sinais-legenda {
+  position: absolute; inset: auto 0 3.25rem; padding: 6rem var(--borda) .9rem; pointer-events: none;
+  background: linear-gradient(transparent, rgb(20 22 24 / .82) 55%, var(--escuro));
 }
+.sinais-legenda h3 { font-family: var(--titulo); font-weight: 800; font-size: clamp(2rem, 4.4vw, 3.75rem); line-height: .98; }
+.sinais-legenda p { margin-top: .5rem; min-height: 3em; max-width: 44ch; font-size: 1.0625rem; line-height: 1.5; color: var(--escuro-texto); }
+.sinais-legenda.entra > * { animation: legenda-entra .5s .25s ease-out both; }
+@keyframes legenda-entra { from { opacity: 0; transform: translateY(.6rem); } }
+.sinais-barra { display: flex; align-items: center; gap: 1rem; height: 3.25rem; padding-inline: var(--borda); }
+.sinais-pausa { flex: none; min-width: 5.5rem; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--escuro-texto); font: inherit; font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
+.sinais-tempo { flex: 1; display: flex; gap: .35rem; }
+.sinais-tempo span { flex: 1; height: 4px; background: var(--escuro-linha); }
+.sinais-tempo i { display: block; height: 100%; background: var(--marca); transform: scaleX(0); transform-origin: left; }
+@media (min-width: 981px) { .sinais-3d { margin-inline: 0; } .sinais-legenda { padding-inline: 2rem; } .sinais-barra { padding-inline: 2rem; } .sinais-legenda p { min-height: 1.5em; max-width: none; } }
+@media (prefers-reduced-motion: reduce) { .sinais-legenda.entra > * { animation: none; } }
